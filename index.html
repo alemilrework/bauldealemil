@@ -46,8 +46,12 @@ summary{cursor:pointer;font-weight:700;padding:6px 0}
 #tesoro{transform:translateY(55px)}.cofre.abierto #tesoro{transform:translateY(-12px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 select,input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--a);border-radius:18px 8px 20px 8px;padding:6px 12px;max-width:100%}input[type=text]{box-sizing:border-box;width:100%;margin-bottom:12px}.op{display:block;margin:9px 0}input[type=radio]{accent-color:var(--a)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' fill='none' stroke='%23b58bd0' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M40 50l5 12 12 4-12 5-5 12-5-12-12-5 12-4z'/%3E%3Cpath d='M210 90c-16-22 14-30 18-12 4-18 34-10 18 12l-18 22z'/%3E%3Cpath d='M90 220c20-30 50-24 56-6-24-2-40 2-56 6z'/%3E%3Cpath d='M240 240q10-14 22 0t-8 24-14-24'/%3E%3C/svg%3E") 0 0/300px;}
+.vina{display:block;width:min(320px,80%);margin:2.2em auto -1.6em}.grande .ico{float:none;width:120px;margin:10px auto 0;display:block}
+h1::after{content:"";display:block;height:14px;margin:6px auto 0;width:min(300px,70%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7q25-8 50 0t50 0 50 0 44-2' fill='none' stroke='%23f0a040' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 body.qui{--a:#3f6fd1}figure{margin:24px 0;text-align:center;background:var(--card);border-radius:34px 12px 38px 14px/14px 36px 12px 32px;padding:16px 10px;box-shadow:0 8px 22px #7a3b7a22}figcaption{font:700 1.4rem 'Caveat',cursive;color:var(--a)}.dib{width:100%;font-family:'Caveat',cursive;font-weight:700;fill:var(--ink)}.ico{float:right;width:74px;margin:14px 0 0 12px}.door{overflow:hidden}
 .casa{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;align-items:center;background:var(--card);border:3px solid var(--a);border-radius:45% 55% 50% 40%;padding:6px 12px;text-decoration:none;font:700 1.1rem 'Caveat',cursive}.casa[hidden]{display:none}.casa .ico{float:none;width:38px;margin:0}
+.reloj{position:fixed;top:10px;right:12px;z-index:6;background:var(--card);border:3px solid var(--a);border-radius:30px 10px 28px 12px;padding:4px 16px;font:700 1.5rem 'Caveat',cursive}.tipos .op{display:inline-block;margin-right:16px}
 </style>
 </head>
 <body>
@@ -66,6 +70,7 @@ La **personalidad** es el patrón *relativamente estable* de pensamientos, emoci
 |**Melancólico**|Reflexivo, sensible, analítico, perfeccionista|
 |**Flemático**|Calmado, paciente, diplomático, reservado|
 > Ejemplo: en un trabajo grupal el **sanguíneo** anima, el **colérico** dirige, el **melancólico** revisa y el **flemático** calma.
+@arbol Temperamentos;Sanguíneo;Colérico;Melancólico;Flemático
 ### Los Cinco Grandes (OCEAN)
 Miden **dimensiones continuas**, no cajas rígidas.
 - **Apertura:** curiosidad y creatividad.
@@ -73,6 +78,7 @@ Miden **dimensiones continuas**, no cajas rígidas.
 - **Extraversión:** sociabilidad y asertividad.
 - **Amabilidad:** empatía y cooperación.
 - **Neuroticismo:** tendencia a emociones negativas y estrés.
+@flor
 ### Trastornos según el DSM-5-TR
 Suelen consolidarse en la adolescencia o adultez temprana y afectan **cognición, afectividad, relaciones y control de impulsos**.
 |Grupo|Trastorno|Clave|
@@ -86,6 +92,9 @@ Suelen consolidarse en la adolescencia o adultez temprana y afectan **cognición
 |**C** ansiosos o temerosos|Evitativo|Desea vínculos, pero teme el rechazo|
 |C|Dependiente|Sumisión, necesita que decidan por él, teme estar solo|
 |C|Obsesivo-compulsivo|Orden, perfección y control rígidos|
+@arbol Grupo A;Paranoide;Esquizoide;Esquizotípico
+@arbol Grupo B;Antisocial;Límite;Histriónico;Narcisista
+@arbol Grupo C;Evitativo;Dependiente;Obsesivo-compulsivo
 > **A** de *Asombro* (extraño), **B** de *Bulla* (drama), **C** de *Cautela* (ansiedad).
 
 ## Sexualidad, sexo y género
@@ -98,6 +107,7 @@ Suelen consolidarse en la adolescencia o adultez temprana y afectan **cognición
 - **Psicológica:** emociones, autoestima, identidad, fantasías y vínculos.
 - **Social:** normas, roles y expectativas del entorno.
 - **Ético-moral:** valores, respeto, consentimiento y responsabilidad.
+@arbol Sexualidad;Biológica;Psicológica;Social;Ético-moral
 > Una mesa de cuatro patas: **Cuerpo, Mente, Sociedad y Valores**. Sexo = *Soma*; Género = *Grupo*.
 
 ## Desarrollo psicosexual y objetivos
@@ -110,12 +120,14 @@ La **libido** se concentra en distintas zonas erógenas.
 |**Fálica**|3 a 6 años|Genitales, diferencias sexuales, complejo de Edipo|
 |**Latencia**|6 años a pubertad|Pulsión contenida: escuela y amistades|
 |**Genital**|Pubertad en adelante|Vínculos maduros y recíprocos|
+@linea Etapas de Freud::Oral|0-18 meses;Anal|1,5-3 años;Fálica|3-6 años;Latencia|6 años-pubertad;Genital|desde pubertad
 > *"Boca come, Ano controla, Falo pregunta, Latencia estudia, Genital ama"*.
 ### Objetivos del ejercicio de la sexualidad
 - **Vínculo:** afecto, ternura y conexión.
 - **Placer:** disfrute sin culpa, coerción ni miedo.
 - **Reproducción:** cuando es deseada y planificada.
 - **Identidad:** realización y autonomía.
+@arbol Objetivos;Vínculo;Placer;Reproducción;Identidad
 > Recuerda **V-P-R-I**.
 
 ## El amor y la pareja
@@ -141,6 +153,7 @@ La **libido** se concentra en distintas zonas erógenas.
 - **Estabilidad:** calma; el reto es no caer en indiferencia.
 - **Crisis:** puede ser oportunidad de crecer con diálogo.
 - **Amor maduro:** elección diaria y reparación de conflictos.
+@linea Etapas de la pareja::Enamoramiento|química;Conocimiento|realidad;Consolidación|convivencia;Estabilidad|rutina;Crisis|ajuste;Amor maduro|elección
 > **I+P** Romántico, **I+C** Compañero, **P+C** Fatuo.
 
 ## Salud sexual y reproductiva
@@ -153,6 +166,7 @@ Es el **bienestar físico, mental y social** en la sexualidad y la reproducción
 - **Causas:** mitos, falta de información, uso incorrecto o nulo de anticonceptivos, barreras de acceso, presión o violencia.
 - **Impacto:** estudios, trabajo, economía, emociones y riesgos de salud (sobre todo en edades tempranas).
 - **Prevención:** educación sexual integral, anticoncepción oportuna, comunicación y orientación confidencial.
+@arbol Salud sexual;Libertad;Información;Cuidado
 > Tres anclas: **Libertad, Información y Cuidado**. Y **doble protección**: preservativo más otro método eficaz.
 </script>
 
@@ -246,13 +260,135 @@ Del griego *ethos* (carácter, costumbre): la **reflexión filosófica sobre la 
 |**Carbonos**|1|2|3|4|5|
 > De 6 a 10: **hex, hept, oct, non, dec**.
 
+## Geometría y medidas
+! La **forma** de la molécula depende de la *hibridación* del carbono.
+@geo tetra|Tetraédrica: carbono sp³, ángulo de 109,5° (cuña hacia ti, rayas hacia atrás)
+@geo plana|Trigonal plana: carbono sp², ángulo de 120°
+@geo lineal|Lineal: carbono sp, ángulo de 180°
+|Hibridación|Geometría|Ángulo|Enlaces del carbono|Ejemplo|
+|**sp³**|Tetraédrica|109,5°|4 simples|Metano, etano|
+|**sp²**|Trigonal plana|120°|1 doble y 2 simples|Eteno, benceno, C=O|
+|**sp**|Lineal|180°|1 triple y 1 simple|Etino, nitrilo|
+@orb sp3|sp³: 4 orbitales híbridos
+@orb sp2|sp²: 3 híbridos y 1 p puro
+@orb sp|sp: 2 híbridos y 2 p puros
+@pi
+- **Enlace σ (sigma):** entre los núcleos. **Enlace π (pi):** lóbulos arriba y abajo, más débil.
+- **Doble enlace:** 1 σ + 1 π. **Triple enlace:** 1 σ + 2 π.
+- **Rotación:** los enlaces simples giran; los dobles *no*.
+### Longitud y energía de enlace
+|Enlace|Longitud (pm)|Energía (kJ/mol)|
+|**C–C**|154|347|
+|**C=C**|134|614|
+|**C≡C**|120|839|
+|**C–H**|109|413|
+|**C–O**|143|358|
+|**C=O**|≈122|≈745|
+|**C–N**|147|305|
+@largo
+@energia
+> Más enlaces entre dos átomos = **más corto** y **más fuerte**. Y 1 Å = 100 pm.
+- **Benceno:** sus 6 enlaces C–C miden **139 pm**, intermedios entre simple y doble.
+### Geometría en los grupos funcionales
+|Grupo|Átomo central|Geometría|Ángulo aprox.|
+|Alcano|C sp³|Tetraédrica|109,5°|
+|Alqueno y carbonilo|C sp²|Trigonal plana|120°|
+|Alquino y nitrilo|C sp|Lineal|180°|
+|Alcohol|O|Angular|≈109°|
+|Amina|N|Piramidal|≈107°|
+|Benceno|6 C sp²|Anillo plano|120°|
+> La **amida** tiene el nitrógeno casi *plano*, por la deslocalización con el C=O.
+
 ## Hidrocarburos
 ! Solo tienen **carbono e hidrógeno**.
 @mol CH₃-CH₃|Alcano: etano, CnH2n+2, termina en -ano
 @mol CH₂=CH₂|Alqueno: eteno, CnH2n, termina en -eno
 @mol CH≡CH|Alquino: etino, CnH2n-2, termina en -ino
 @barras
+@ebull2
+@arbol Hidrocarburos;Alcanos;Alquenos;Alquinos;Cicloalcanos;Aromáticos
+### Cicloalcanos (CnH2n)
+@ciclo 3|Ciclopropano
+@ciclo 4|Ciclobutano
+@ciclo 5|Ciclopentano
+@ciclo 6|Ciclohexano
+- Tienen la misma fórmula que los alquenos, así que son *isómeros* de ellos.
 > Las fórmulas valen para cadenas abiertas con **un solo** enlace múltiple como máximo.
+
+## Nomenclatura IUPAC y clásica
+! **IUPAC** nombra con *reglas fijas* (sistemática). **Clásica** usa los nombres de siempre (común o trivial).
+### Prefijos según los carbonos
+|Carbonos|1|2|3|4|5|6|7|8|9|10|
+|**Prefijo**|met|et|prop|but|pent|hex|hept|oct|non|dec|
+### Pasos de la nomenclatura IUPAC
+- **1. Cadena principal:** la más larga que contenga el grupo funcional y los enlaces múltiples.
+- **2. Numerar** por el extremo que dé **el número más bajo** al grupo funcional, luego a los enlaces múltiples y luego a las ramas.
+- **3. Nombrar las ramas** con su número, en **orden alfabético**.
+- **4. Multiplicadores:** di, tri, tetra (no cuentan para el orden alfabético).
+- **5. Terminación:** -ano, -eno, -ino o la de la función.
+@cad 6;3=CH₃|3-metilhexano (la rama queda en el carbono 3)
+@cad 5;2=CH₃;2=CH₃;4=CH₃|2,2,4-trimetilpentano
+@cad 4;d2|but-2-eno (doble enlace entre C2 y C3)
+@cad 4;t1|but-1-ino
+@cad 4;2=OH|butan-2-ol
+> **Menor número primero:** 2,4-dimetilhexano gana a 3,5-dimetilhexano.
+### Radicales (alquilos)
+Se forman quitando un H al alcano y cambiando **-ano** por **-il**.
+|Radical|Estructura|
+|**Metil**|CH₃–|
+|**Etil**|CH₃CH₂–|
+|**Propil**|CH₃CH₂CH₂–|
+|**Isopropil**|(CH₃)₂CH–|
+|**Butil**|CH₃CH₂CH₂CH₂–|
+|**Isobutil**|(CH₃)₂CHCH₂–|
+|**sec-butil**|CH₃CH₂CH(CH₃)–|
+|**terc-butil**|(CH₃)₃C–|
+### Nomenclatura clásica
+- **n-** (normal): cadena sin ramas.
+- **iso-:** un metilo en el penúltimo carbono.
+- **neo-:** dos metilos en el penúltimo carbono.
+@cad 5|n-pentano (pentano)
+@cad 4;2=CH₃|isopentano (2-metilbutano)
+@cad 3;2=CH₃;2=CH₃|neopentano (2,2-dimetilpropano)
+### Nombres clásicos que debes conocer
+|Clásico|IUPAC|
+|**Etileno**|Eteno|
+|**Acetileno**|Etino|
+|**Alcohol etílico**|Etanol|
+|**Éter etílico**|Etoxietano|
+|**Formaldehído**|Metanal|
+|**Acetaldehído**|Etanal|
+|**Acetona**|Propanona|
+|**Ácido fórmico**|Ácido metanoico|
+|**Ácido acético**|Ácido etanoico|
+|**Acetato de etilo**|Etanoato de etilo|
+|**Tolueno**|Metilbenceno|
+### Terminaciones y prioridad de las funciones
+|Función|Grupo|Sufijo|Prefijo si no es principal|
+|**Ácido carboxílico**|-COOH|-oico|carboxi|
+|**Éster**|-COO-R|-ato de -ilo|alcoxicarbonil|
+|**Amida**|-CONH₂|-amida|carbamoil|
+|**Nitrilo**|-C≡N|-nitrilo|ciano|
+|**Aldehído**|-CHO|-al|formil|
+|**Cetona**|-CO-|-ona|oxo|
+|**Alcohol**|-OH|-ol|hidroxi|
+|**Amina**|-NH₂|-amina|amino|
+|**Éter, nitro, halógeno**|-OR, -NO₂, -Cl|(no tienen)|alcoxi, nitro, cloro|
+> Orden de prioridad: **A**cido, **E**ster, **A**mida, **N**itrilo, **A**ldehído, **C**etona, **A**lcohol, **A**mina. Frase: *"A Esas Amigas Nunca Aceptaré Convivir Al Amanecer"*.
+? Nombra CH₃-CH(CH₃)-CH₂-CH₃ en IUPAC y en clásico.|IUPAC: **2-metilbutano**. Clásico: **isopentano**.
+? ¿Cómo se llama la propanona en nomenclatura clásica?|**Acetona**.
+? Una cadena de 6 carbonos tiene metilos en 2 y 4 (desde un lado) o en 3 y 5 (desde el otro). ¿Cómo se llama?|**2,4-dimetilhexano**, porque 2 es menor que 3.
+
+## Isomería
+! Los **isómeros** tienen la *misma fórmula* y *distinta estructura*.
+@arbol Isomería;De cadena;De posición;De función;Cis-trans;Óptica
+@mol CH₃-CH₂-CH₂-OH|1-propanol (isómero de posición)
+@mol CH₃-CH~OH-CH₃|2-propanol
+@mol CH₃-CH₂-OH|Etanol (isómero de función)
+@mol CH₃-O-CH₃|Dimetil éter
+@cistrans
+- **Cadena:** butano e isobutano. **Posición:** 1-propanol y 2-propanol. **Función:** etanol y dimetil éter.
+- **Cis-trans:** en un doble enlace con sustituyentes distintos en cada carbono. **Óptica:** carbono con 4 sustituyentes *distintos* (quiral).
 
 ## Aromáticos
 ! El **benceno (C₆H₆)** es muy estable porque sus **6 electrones π** están *deslocalizados*.
@@ -261,10 +397,12 @@ Del griego *ethos* (carácter, costumbre): la **reflexión filosófica sobre la 
 @ring OH|Fenol
 @ring NH₂|Anilina
 @ring COOH|Ácido benzoico
+@naftaleno
 - **Regla de Hückel:** anillo plano y conjugado con **4n+2** electrones π.
 - **Reacción típica:** sustitución electrofílica (halogenación, nitración, sulfonación, Friedel-Crafts).
 - **Cuidado:** el benceno es **cancerígeno**.
 @orto
+@nitra
 
 ## Funciones oxigenadas
 ! Tienen **oxígeno**. El *grupo funcional* decide cómo se comportan.
@@ -274,6 +412,10 @@ Del griego *ethos* (carácter, costumbre): la **reflexión filosófica sobre la 
 @mol CH₃-C^O-CH₃|Cetona R-CO-R (-ona): propanona
 @mol CH₃-C^O-OH|Ácido R-COOH (-oico): ácido etanoico
 @mol CH₃-C^O-O-CH₂-CH₃|Éster R-COO-R (-ato de -ilo): etanoato de etilo
+@arbol Oxigenadas;Alcohol;Éter;Aldehído;Cetona;Ácido;Éster
+@dipolo
+@ox
+@esterif
 > **Aldehído** en el extremo, **cetona** en el medio.
 
 ## Funciones nitrogenadas
@@ -282,7 +424,27 @@ Del griego *ethos* (carácter, costumbre): la **reflexión filosófica sobre la 
 @mol CH₃-C^O-NH₂|Amida R-CONH₂ (-amida): etanamida
 @mol CH₃-C≡N|Nitrilo R-CN (-nitrilo): etanonitrilo
 @mol CH₃-NO₂|Nitrocompuesto R-NO₂ (nitro-): nitrometano
+@arbol Nitrogenadas;Amina;Amida;Nitrilo;Nitro
 > **Amida** = nitrógeno junto a un C=O. **Amina** = sin ese C=O.
+
+## Ejercicios difíciles
+! Aquí se **combinan** los temas: ¡pensar antes de abrir la respuesta!
+@mol CH₃-C^O-CH₂-CH₃|Ejercicio 1: ¿qué función y qué nombre tiene?
+? Ejercicio 1: respuesta|**Cetona**. El C=O está en el segundo carbono: **butanona**.
+@mol CH₃-CH₂-CH₂-CH₃|Ejercicio 2: butano
+@mol CH₃-CH~CH₃-CH₃|Ejercicio 2: su isómero, el 2-metilpropano
+? Ejercicio 2: ¿cuántos isómeros estructurales tiene C₄H₁₀?|**Dos**: butano y 2-metilpropano. Misma fórmula, *distinta estructura*.
+- **Insaturaciones (IDH)** = (2C + 2 − H) ÷ 2.
+? Ejercicio 3: ¿cuántas insaturaciones tiene C₅H₈ y qué podría ser?|(12 − 8) ÷ 2 = **2**. Puede ser un *alquino*, un dieno o un anillo con un doble enlace.
+? Ejercicio 4: ¿cuántas insaturaciones tiene el benceno?|(14 − 6) ÷ 2 = **4**: tres dobles enlaces y un anillo.
+@mol CH₃-CH~OH-CH₃|Ejercicio 5: 2-propanol (alcohol secundario)
+? Ejercicio 5: ¿qué obtienes al oxidarlo suavemente?|**Propanona** (cetona). Un alcohol *primario* da aldehído y luego ácido; uno *terciario* casi no se oxida.
+? Ejercicio 6: ¿qué da el etanoato de etilo al reaccionar con agua?|**Ácido etanoico + etanol** (hidrólisis del éster).
+@ring NO₂|Ejercicio 7: nitrobenceno, obtenido con HNO₃ y H₂SO₄
+@ring CH₃,NO₂,p|Ejercicio 7: p-nitrotolueno
+? Ejercicio 7: ¿dónde entra un segundo grupo en cada anillo?|En el nitrobenceno entra en **meta** (el -NO₂ dirige a meta). En el tolueno entra en **orto y para** (el -CH₃ dirige a orto y para).
+? Ejercicio 8: ¿por qué la amina es más básica que la amida?|En la amida el par del nitrógeno se **deslocaliza** hacia el C=O; en la amina queda libre.
+? Ejercicio 9: ¿qué comparten el etanol y el dimetil éter?|La fórmula **C₂H₆O** con distinta función: son *isómeros de función*.
 </script>
 <script>
 // Banco: en "marcar" la primera opción es la correcta; en "escribir" van las respuestas aceptadas y la respuesta modelo
@@ -299,42 +461,77 @@ filosofia:{
 m:['Significado de filosofía|Amor a la sabiduría|Estudio del alma|Ciencia de los valores|Arte de hablar','Primer filósofo de Mileto|Tales|Sócrates|Aristóteles|Epicuro','Disciplina que estudia el razonamiento válido|Lógica|Estética|Ontología|Axiología','Teoría de los valores|Axiología|Gnoseología|Epistemología|Antropología','Que todo valor tenga su antivalor es|Polaridad|Grado|Jerarquía|Dependencia','Representante del objetivismo|Max Scheler|Ayer|Perry|Meinong','Los juicios de valor expresan emociones|Emotivismo|Relacionismo|Objetivismo|Estoicismo','Valor más alto según Scheler|Religiosos|Vitales|Agradables|Espirituales','Formuló el imperativo categórico|Kant|Mill|Bentham|Habermas','Mayor bienestar para el mayor número|Utilitarismo|Hedonismo|Estoicismo|Deontología','Ética del diálogo racional|Habermas|Zenón|Epicteto|Frondizi','Un bebé es moralmente|Amoral|Inmoral|Moral|Culpable'],
 e:[['¿Qué disciplina estudia el conocimiento científico?','epistemologia','Epistemología'],['¿Del mito a qué se pasó?','logos','Al logos'],['¿Quién propuso el relacionismo?','frondizi','Risieri Frondizi'],['¿Qué autor propuso el justo medio?','aristoteles','Aristóteles'],['¿Cómo se llama la felicidad para Aristóteles?','eudaimonia|eudemonia','Eudaimonía'],['¿Qué disciplina estudia la belleza?','estetica','Estética'],['¿Según Platón, de qué nace la filosofía?','asombro|admiracion','Del asombro'],['¿Qué filósofo propuso el placer sereno (ataraxia)?','epicuro','Epicuro']],
 r:['Ontología=El ser;Gnoseología=Conocimiento en general;Lógica=Razonamiento;Estética=Belleza','Aristóteles=Virtud;Kant=Deber;Mill=Utilidad;Epicuro=Placer sereno','Subjetivismo=Vale porque agrada;Objetivismo=Vale en sí mismo;Relacionismo=Sujeto, objeto y contexto;Emotivismo=Expresa emociones','Moral=Normas de un grupo;Ética=Reflexión sobre la moral;Libertad=Elegir sin coacción;Responsabilidad=Asumir consecuencias']}};
+
+banco.quimica.m.push('Insaturaciones del benceno|4|3|1|6','Fórmula de un alquino de 4 carbonos|C4H6|C4H8|C4H10|C4H4','Isómeros estructurales de C4H10|2|1|3|4','Hidrólisis del etanoato de etilo|Ácido etanoico y etanol|Etanal y etano|Éter y agua|Fenol y etano','Un alcohol secundario se oxida a|Cetona|Aldehído|Ácido|Éster','Grupo que dirige a meta|-NO₂|-CH₃|-OH|-NH₂','Compuesto más básico|Amina|Amida|Éster|Cetona','Otra función con fórmula C₂H₆O|Éter|Cetona|Aldehído|Éster','La nitración del benceno forma|Nitrobenceno|Anilina|Tolueno|Fenol');
+banco.quimica.e.push(['¿Cuántas insaturaciones tiene C₅H₈?','dos|2','Dos'],['Producto de oxidar el 2-propanol','propanona|acetona','Propanona'],['Nombre del alqueno de 5 carbonos','penteno','Penteno'],['¿Hacia qué posición dirige el -CH₃ en el benceno?','orto|para','Orto y para']);
+banco.quimica.r.push('Alcohol primario=Da aldehído y ácido;Alcohol secundario=Da cetona;Alcohol terciario=No se oxida fácil;Éster y agua=Ácido y alcohol','Nitro=Dirige a meta;Metilo=Dirige a orto y para;Amina=Básica;Amida=No básica');
+banco.psicologia.m.push('Grupo del trastorno obsesivo-compulsivo|Grupo C|Grupo A|Grupo B|Ninguno','Dimensión de normas culturales y roles|Social|Biológica|Ético-moral|Psicológica');
+banco.psicologia.e.push(['¿Qué trastorno presenta pensamiento mágico y excentricidad?','esquizotipico','Esquizotípico']);
+banco.filosofia.m=banco.filosofia.m.filter(q=>!q.startsWith('Significado'));
+banco.filosofia.m.push('Quien distingue placeres superiores e inferiores|Mill|Bentham|Kant|Epicuro','Característica que busca las raíces|Radical|Racional|Crítica|Trascendente','Los valores necesitan un depositario: es|Dependencia|Polaridad|Grado|Jerarquía');
+banco.filosofia.e.push(['¿Qué estoico fue emperador romano?','marco aurelio|aurelio','Marco Aurelio']);
+
+banco.quimica.m.push('Geometría del carbono sp²|Trigonal plana|Tetraédrica|Lineal|Piramidal','Ángulo del carbono sp³|109,5°|120°|180°|90°','Geometría del etino|Lineal|Plana|Tetraédrica|Angular','Enlace carbono-carbono más corto|C≡C|C=C|C–C|Todos iguales','Enlace carbono-carbono más fuerte|C≡C|C=C|C–C|Todos iguales','El doble enlace contiene|1 σ y 1 π|2 σ|2 π|1 σ y 2 π','Geometría del carbono del C=O|Trigonal plana|Tetraédrica|Lineal|Angular','Hibridación del carbono del benceno|sp²|sp³|sp|s','Geometría del nitrógeno de una amina|Piramidal|Plana|Lineal|Tetraédrica');
+banco.quimica.e.push(['¿Qué geometría tiene el etino?','lineal','Lineal'],['¿Qué geometría tiene el metano?','tetraedrica|tetraedro','Tetraédrica'],['¿Cómo se llama el enlace entre los núcleos?','sigma','Sigma'],['¿Qué geometría tiene el carbono del eteno?','trigonal plana|plana','Trigonal plana']);
+banco.quimica.r.push('sp³=Tetraédrica;sp²=Trigonal plana;sp=Lineal;Benceno=Anillo plano','Simple=Más largo y débil;Doble=Intermedio;Triple=Más corto y fuerte;Benceno=Enlaces iguales');
+
+banco.quimica.m.push('Prefijo de 4 carbonos|but|prop|pent|hex','El radical CH₃CH₂– se llama|Etil|Metil|Propil|Isopropil','Nombre IUPAC de la acetona|Propanona|Etanal|Propanal|Butanona','Nombre clásico del eteno|Etileno|Acetileno|Etano|Etanol','El neopentano es|2,2-dimetilpropano|2-metilbutano|Pentano|Ciclopentano','La terminación de un alcohol es|-ol|-al|-ona|-ano','Función de mayor prioridad|Ácido carboxílico|Alcohol|Cetona|Amina','El ácido acético en IUPAC es|Ácido etanoico|Ácido metanoico|Ácido propanoico|Etanol','En el orden alfabético, di y tri|No cuentan|Sí cuentan|Solo di cuenta|Solo tri cuenta','El radical (CH₃)₂CH– se llama|Isopropil|Propil|terc-butil|sec-butil');
+banco.quimica.e.push(['Prefijo de 6 carbonos','hex|hexano|hexa','Hex-'],['Nombre IUPAC del alcohol etílico','etanol','Etanol'],['Nombre clásico del etino','acetileno','Acetileno'],['Nombre IUPAC del formaldehído','metanal','Metanal'],['Nombre clásico de la propanona','acetona','Acetona']);
+banco.quimica.r.push('Etileno=Eteno;Acetileno=Etino;Acetona=Propanona;Formaldehído=Metanal','Metil=CH₃–;Etil=CH₃CH₂–;Isopropil=(CH₃)₂CH–;terc-butil=(CH₃)₃C–','Ácido=-oico;Aldehído=-al;Cetona=-ona;Alcohol=-ol');
 const azar=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const limpio=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zñ ]/g,' ').replace(/ +/g,' ').trim();
 const lista=a=>a.map(o=>`<option>${o}</option>`).join('');
+
+banco.quimica.g=['@mol CH₃-CH₂-OH|§¿Qué función orgánica muestra?|Alcohol|Éter|Aldehído|Cetona','@mol CH₃-O-CH₃|§¿Qué función orgánica muestra?|Éter|Alcohol|Éster|Cetona','@mol CH₃-CH^O|§¿Qué función orgánica muestra?|Aldehído|Cetona|Ácido|Alcohol','@mol CH₃-C^O-CH₃|§¿Cómo se llama en IUPAC?|Propanona|Propanal|Propanol|Butanona','@mol CH₃-C^O-OH|§¿Qué función orgánica muestra?|Ácido carboxílico|Éster|Aldehído|Alcohol','@mol CH₃-C^O-O-CH₂-CH₃|§¿Qué función orgánica muestra?|Éster|Ácido|Éter|Cetona','@mol CH₃-NH₂|§¿Qué función orgánica muestra?|Amina|Amida|Nitrilo|Alcohol','@mol CH₃-C^O-NH₂|§¿Qué función orgánica muestra?|Amida|Amina|Nitrilo|Nitro','@mol CH₃-C≡N|§¿Qué función orgánica muestra?|Nitrilo|Amida|Amina|Alquino','@mol CH₂=CH₂|§¿Qué hidrocarburo es?|Alqueno|Alcano|Alquino|Aromático','@mol CH≡CH|§¿Cómo se llama en IUPAC?|Etino|Eteno|Etano|Etanol','@cad 6;3=CH₃|§¿Cómo se llama en IUPAC?|3-metilhexano|2-metilhexano|4-metilhexano|3-metilpentano','@cad 4;2=OH|§¿Cómo se llama en IUPAC?|Butan-2-ol|Butan-3-ol|Butan-1-ol|Butanal','@cad 4;d2|§¿Cómo se llama en IUPAC?|But-2-eno|But-1-eno|But-3-eno|Butano','@cad 3;2=CH₃;2=CH₃|§¿Qué nombre clásico tiene?|Neopentano|Isopentano|n-pentano|Isobutano','@mol CH₃-CH~CH₃-CH₃|§¿Cómo se llama en IUPAC?|2-metilpropano|Butano|Isopentano|Neopentano','@geo tetra|§¿Qué hibridación tiene el carbono central?|sp³|sp²|sp|s','@geo plana|§¿Qué geometría muestra?|Trigonal plana|Tetraédrica|Lineal|Angular','@geo lineal|§¿Qué ángulo hay entre los enlaces?|180°|120°|109,5°|90°','@ring OH|§¿Cómo se llama este compuesto?|Fenol|Tolueno|Anilina|Ácido benzoico','@ring NH₂|§¿Cómo se llama este compuesto?|Anilina|Fenol|Tolueno|Benzamida','@ring CH₃,NO₂,p|§¿Cómo se llama?|p-nitrotolueno|o-nitrotolueno|m-nitrotolueno|Nitrobenceno','@largo|§¿Qué enlace es el más corto?|C≡C|C=C|C–C|Benceno','@energia|§¿Qué enlace es el más fuerte?|C≡C|C=C|C–C|Todos iguales','@pi|§¿Qué enlaces forman el doble enlace?|1 σ y 1 π|2 σ|2 π|1 σ y 2 π','@ebull2|§¿Cuál compuesto tiene mayor punto de ebullición?|Ácido etanoico|Etano|Etanal|Éter dimetílico','@ox|§¿Qué se obtiene al oxidar un alcohol secundario?|Cetona|Aldehído|Ácido|Nada'];
+banco.quimica.ge=[['@mol CH₃-CH₂-OH|','Escribe el nombre IUPAC','etanol','Etanol'],['@mol CH₃-C^O-CH₃|','Escribe su nombre clásico','acetona','Acetona'],['@cad 6;3=CH₃|','Escribe el nombre IUPAC','metilhexano','3-metilhexano'],['@mol CH₃-C^O-OH|','Escribe su nombre clásico','acetico','Ácido acético']];
+let reloj;
 function examen(){
-  app.innerHTML=`<a href="#">← Volver al baúl</a><h1>📝 Crea tu examen</h1><p class="mano">Elige, responde y descubre tu nota</p>
+  clearInterval(reloj);
+  app.innerHTML=`<a href="#">← Volver al baúl</a><h1>Exámenes y simulacros</h1><p class="mano">Personaliza tu práctica</p>
   <div class="clave"><p><label>Curso <select id="curso"><option value="psicologia">Psicología</option><option value="filosofia">Filosofía</option><option value="quimica">Química</option><option value="mixto">Todos los cursos</option></select></label></p>
-  <p><label>Preguntas <select id="num">${lista([10,15,20])}</select></label></p><button id="crear">✨ Crear examen</button></div><div id="hoja"></div>`;
-  app.querySelector('#crear').onclick=()=>crear(app.querySelector('#curso').value,+app.querySelector('#num').value);
+  <p><label>Preguntas <select id="num">${lista([10,15,20,30])}</select></label></p>
+  <p class="tipos"><strong>Tipos</strong><br><label class="op"><input type="checkbox" id="tm" checked> Marcar</label><label class="op"><input type="checkbox" id="te" checked> Escribir</label><label class="op"><input type="checkbox" id="tr" checked> Relacionar</label><label class="op"><input type="checkbox" id="tg" checked> Con gráficos (solo Química)</label></p>
+  <p><label>Simulacro con reloj <select id="min"><option value="0">Sin límite</option>${[15,30,45,60].map(m=>`<option value="${m}">${m} min</option>`).join('')}</select></label></p>
+  <button id="crear">✨ Crear</button></div><div id="hoja"></div>`;
+  const q=i=>app.querySelector(i),act=()=>{const o=['quimica','mixto'].includes(q('#curso').value);q('#tg').disabled=!o;if(!o)q('#tg').checked=false};
+  q('#curso').onchange=act;act();
+  q('#crear').onclick=()=>crear(q('#curso').value,+q('#num').value,{m:q('#tm').checked,e:q('#te').checked,r:q('#tr').checked,g:q('#tg').checked},+q('#min').value);
 }
-function crear(curso,n){
-  const junta=k=>azar(curso==='mixto'?Object.values(banco).flatMap(b=>b[k]):banco[curso][k]);
-  const nr=Math.round(n*.2),ne=Math.round(n*.3),hoja=app.querySelector('#hoja');
-  const qs=[...junta('m').slice(0,n-nr-ne).map(d=>['m',d]),...junta('e').slice(0,ne).map(d=>['e',d]),...junta('r').slice(0,nr).map(d=>['r',d])];
-  hoja.innerHTML='';
-  const corregir=qs.map(([tipo,d],i)=>{
-    const c=document.createElement('div');c.className='clave';hoja.append(c);
-    const titulo=x=>`<p><strong>${i+1}.</strong> ${x}</p>`;
-    if(tipo==='m'){const [q,ok,...mal]=d.split('|');
-      c.innerHTML=titulo(q)+azar([ok,...mal]).map(o=>`<label class="op"><input type="radio" name="q${i}" value="${o}"> ${o}</label>`).join('');
+function crear(curso,n,tp,min){
+  clearInterval(reloj);
+  const pool=k=>azar(curso==='mixto'?Object.values(banco).flatMap(b=>b[k]||[]):(banco[curso][k]||[]));
+  const G=azar([...banco.quimica.g.map(x=>{const [dr,d]=x.split('§');return{t:'m',dr,d}}),...banco.quimica.ge.map(x=>({t:'e',dr:x[0],d:x.slice(1)}))]);
+  const sel=[['m',pool('m').map(d=>({t:'m',d})),5],['e',pool('e').map(d=>({t:'e',d})),3],['r',pool('r').map(d=>({t:'r',d})),2],['g',G,3]].filter(x=>tp[x[0]]&&x[1].length),hoja=app.querySelector('#hoja'),tot=sel.reduce((a,x)=>a+x[2],0);
+  let qs=[];sel.forEach(x=>qs.push(...x[1].splice(0,Math.round(n*x[2]/tot))));
+  const resto=azar(sel.flatMap(x=>x[1]));while(qs.length<n&&resto.length)qs.push(resto.pop());
+  qs=azar(qs).slice(0,n);hoja.innerHTML='';
+  if(!qs.length){hoja.innerHTML='<p class="mano">Elige al menos un tipo de pregunta</p>';return}
+  if(qs.length<n)hoja.insertAdjacentHTML('beforeend',`<p class="mano">Con esas opciones hay ${qs.length} preguntas disponibles</p>`);
+  const base=hoja.children.length;
+  const corregir=qs.map((o,i)=>{
+    const c=document.createElement('div');c.className='clave';hoja.append(c);const d=o.d,dib=o.dr?dibujo(o.dr):'';
+    const titulo=x=>`<p><strong>${i+1}.</strong> ${x}</p>`+dib;
+    if(o.t==='m'){const [q,ok,...mal]=d.split('|');
+      c.innerHTML=titulo(q)+azar([ok,...mal]).map(x=>`<label class="op"><input type="radio" name="q${i}" value="${x}"> ${x}</label>`).join('');
       return()=>{const v=c.querySelector('input:checked');return[v&&v.value===ok?1:0,ok]}}
-    if(tipo==='e'){c.innerHTML=titulo(d[0])+'<input type="text" placeholder="Escribe tu respuesta" aria-label="Tu respuesta">';
+    if(o.t==='e'){c.innerHTML=titulo(d[0])+'<input type="text" placeholder="Escribe tu respuesta" aria-label="Tu respuesta">';
       return()=>{const v=' '+limpio(c.querySelector('input').value)+' ';return[d[1].split('|').some(k=>v.includes(' '+k+' '))?1:0,d[2]]}}
     const par=d.split(';').map(p=>p.split('='));
     c.innerHTML=titulo('Relaciona cada concepto')+par.map(p=>`<label class="op">${p[0]} <select><option value="">Elegir…</option>${lista(azar(par.map(x=>x[1])))}</select></label>`).join('');
     return()=>[[...c.querySelectorAll('select')].filter((s,j)=>s.value===par[j][1]).length/par.length,par.map(p=>p.join(' → ')).join('; ')];
   });
   const fin=document.createElement('div');fin.className='center';fin.innerHTML='<button>Calificar mi examen</button>';hoja.append(fin);
-  fin.firstChild.onclick=()=>{
+  const calif=()=>{clearInterval(reloj);document.querySelector('.reloj')?.remove();
     const res=corregir.map(f=>f()),nota=document.createElement('h2');
     const pinta=()=>nota.textContent=`Tu nota: ${(res.reduce((s,r)=>s+r[0],0)*20/res.length).toFixed(1)} de 20`;
-    res.forEach((r,i)=>{const c=hoja.children[i];c.querySelectorAll('input,select').forEach(x=>x.disabled=true);
+    res.forEach((r,i)=>{const c=hoja.children[base+i];c.querySelectorAll('input,select').forEach(x=>x.disabled=true);
       c.insertAdjacentHTML('beforeend',`<p class="fb">${r[0]===1?'✅ ¡Correcto!':r[0]?'🟡 Casi, revisa: '+r[1]:'❌ Respuesta: '+r[1]}</p>`);
-      if(qs[i][0]==='e'&&!r[0]){const b=document.createElement('button');b.textContent='Mi respuesta era correcta';
+      if(qs[i].t==='e'&&!r[0]){const b=document.createElement('button');b.textContent='Mi respuesta era correcta';
         b.onclick=()=>{r[0]=1;b.remove();c.querySelector('.fb').textContent='✅ Contada como correcta';pinta()};c.append(b)}});
-    fin.remove();pinta();hoja.prepend(nota);nota.scrollIntoView({behavior:'smooth'});
-  };
+    fin.innerHTML='<button>Crear otro examen</button>';fin.firstChild.onclick=examen;pinta();hoja.prepend(nota);nota.scrollIntoView({behavior:'smooth'});};
+  fin.firstChild.onclick=calif;
+  if(min){let t=min*60;const r=document.createElement('div');r.className='reloj';document.body.append(r);
+    const tic=()=>{r.textContent=`⏳ ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(t--<=0)calif()};tic();reloj=setInterval(tic,1000)}
   hoja.scrollIntoView({behavior:'smooth'});
 }
 </script>
@@ -345,26 +542,92 @@ const lin=(d,c='var(--ink)',g=3)=>`<path d="${d}" fill="none" stroke="${c}" stro
 const bola=(x,y,t,c,r=25)=>`<ellipse cx="${x}" cy="${y}" rx="${r+2}" ry="${r}" fill="var(${c})" stroke="var(--a)" stroke-width="2.5"/>`+txt(x,y+6,t);
 const fig=(d,t)=>`<figure>${d}<figcaption>${t}</figcaption></figure>`;
 function mol(f){
-  const p=f.split(/([-=≡])/),n=(p.length+1)/2;let o='';
-  for(let i=0;i<n;i++){const x=40+i*85,[a,up]=p[i*2].split('^'),b=p[i*2+1];
+  const p=f.split(/([-=≡])/),n=(p.length+1)/2;let o='',baja=0;
+  for(let i=0;i<n;i++){const x=40+i*85,[a0,dn]=p[i*2].split('~'),[a,up]=a0.split('^'),b=p[i*2+1];
     if(b)({'-':[0],'=':[-5,5],'≡':[-8,0,8]})[b].forEach(d=>o+=lin(`M${x+30} ${100+d}q12-2 25 0`));
     if(up)o+=lin(`M${x-5} 74v-22M${x+5} 74v-22`)+bola(x,30,up,'--m2',20);
+    if(dn){baja=1;o+=lin(`M${x} 126v22`)+bola(x,170,dn,'--m2',20)}
     o+=bola(x,100,a,/[ON]/.test(a)?'--m2':'--m3')}
-  return svg(n*85,135,o,n*95);
+  return svg(n*85,baja?200:135,o,n*95);
 }
 const hex=(x,y)=>lin(`M${x} ${y-46}Q${x+22} ${y-36} ${x+40} ${y-23}Q${x+43} ${y} ${x+40} ${y+23}Q${x+20} ${y+36} ${x} ${y+46}Q${x-22} ${y+36} ${x-40} ${y+23}Q${x-43} ${y} ${x-40} ${y-23}Q${x-20} ${y-36} ${x} ${y-46}Z`,'var(--a)',4)+`<ellipse cx="${x}" cy="${y}" rx="23" ry="22" fill="var(--m1)" stroke="var(--ink)" stroke-width="2"/>`;
 const tri=()=>svg(360,270,lin('M180 45Q120 130 60 220Q180 226 300 220Q240 135 180 45Z','var(--a)',5)+bola(180,40,'Intimidad','--m3',45)+bola(65,222,'Pasión','--m2',45)+bola(295,222,'Compromiso','--m1',55)+txt(100,125,'Romántico')+txt(265,125,'Compañero')+txt(180,248,'Fatuo')+txt(180,160,'Consumado ♡',22));
+const VINA=svg(320,44,lin('M6 24q40-22 76 0t76 0t76 0t76 0','#5fae7e',3)+'<path d="M60 12q10 4 8 14q-10-2-8-14M140 36q10-4 8-14q-10 2-8 14M222 12q10 4 8 14q-10-2-8-14" fill="#8fd8a8"/><circle cx="160" cy="20" r="7" fill="#ff8fb1"/><circle cx="160" cy="20" r="2.5" fill="#ffd34d"/>','').replace('<svg class="dib"','<svg class="vina"');
 const dibujos={
   mapa:()=>fig(svg(420,250,['Hidrocarburos,70,150,--m3','Aromáticos,145,225,--m1','Oxigenadas,285,225,--m2','Nitrogenadas,354,150,--m4'].map(v=>{const [t,x,y,c]=v.split(',');return lin(`M210 60Q${x} 80 ${x} ${y-25}`,'var(--a)')+bola(+x,+y,t,c,62).replace(/ry="62"/,'ry="25"')}).join('')+bola(210,40,'Química orgánica','--m1',90).replace(/ry="90"/,'ry="30"')),'Mapa del curso'),
   carbono:()=>fig(svg(220,200,lin('M110 100V35M110 100V165M110 100H35M110 100H185')+bola(110,100,'C','--m4',28)+[[110,28],[110,172],[30,100],[190,100]].map(q=>bola(...q,'H','--m1',18)).join('')),'Metano CH₄: los cuatro enlaces del carbono'),
   barras:()=>fig(svg(360,230,lin('M20 30Q180 34 345 30')+[['Metano',-161,'--m1'],['Etano',-89,'--m2'],['Propano',-42,'--m3'],['Butano',-1,'--m4']].map(([t,v,c],i)=>{const x=40+i*80,h=Math.max(6,-v);return `<path d="M${x} 32q2 ${h/2} 0 ${h}q22 7 45 0q-3-${h/2} 0-${h}Z" fill="var(${c})" stroke="var(--a)" stroke-width="2.5"/>`+txt(x+22,22,t,15)+txt(x+22,h+55,v+' °C',15)}).join(''),420),'Ebullición aproximada: a cadena más larga, hierve a mayor temperatura'),
   orto:()=>fig(svg(220,190,hex(110,100)+txt(110,42,'X (1)')+txt(178,75,'orto (2)')+txt(178,137,'meta (3)')+txt(110,170,'para (4)')),'Posiciones en el benceno')
 };
+
+const H=(x,y)=>bola(x,y,'H','--m1',15),pun=d=>`<path d="${d}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>`;
+function geo(t){
+  let o='';
+  if(t==='tetra')o=lin('M110 100V28M110 100L48 148')+`<path d="M110 100L172 142L182 124Z" fill="var(--ink)"/>`+pun('M110 100L176 58')+lin('M110 72Q92 78 82 96','var(--a)',2.5)+txt(50,88,'109,5°',18)+H(110,24)+H(42,153)+H(184,140)+H(182,52);
+  else if(t==='plana')o=lin('M110 100V30M110 100L48 138M110 100L172 138')+lin('M82 128Q110 146 138 128','var(--a)',2.5)+txt(110,175,'120°',18)+H(110,24)+H(42,142)+H(178,142);
+  else o=lin('M110 100H35M110 100H185')+lin('M60 72Q110 48 160 72','var(--a)',2.5)+txt(110,50,'180°',18)+H(30,100)+H(190,100);
+  return svg(220,190,o+bola(110,100,'C','--m4',20),230);
+}
+function barrasH(d,k,u,w){
+  return svg(w,d.length*50+20,d.map(([t,v,c],i)=>{const y=14+i*50,L=v*k;
+    return `<text x="80" y="${y+27}" font-size="18" text-anchor="end">${t}</text><path d="M90 ${y}q${L/2} -3 ${L} 0q4 15 0 30q-${L/2} 3 -${L} 0q-4-15 0-30Z" fill="var(${c})" stroke="var(--a)" stroke-width="2.5"/><text x="${98+L}" y="${y+27}" font-size="17">${v} ${u}</text>`}).join(''),w);
+}
+dibujos.largo=()=>fig(barrasH([['C–C',154,'--m1'],['Benceno',139,'--m3'],['C=C',134,'--m2'],['C≡C',120,'--m4']],1.8,'pm',480),'Longitud de enlace: a más enlaces, más corto');
+dibujos.energia=()=>fig(barrasH([['C–C',347,'--m1'],['C=C',614,'--m2'],['C≡C',839,'--m4']],.42,'kJ/mol',500),'Energía de enlace: a más enlaces, más fuerte');
+dibujos.pi=()=>fig(svg(270,200,`<ellipse cx="135" cy="55" rx="62" ry="17" fill="var(--m3)" stroke="var(--a)" stroke-width="2.5"/><ellipse cx="135" cy="145" rx="62" ry="17" fill="var(--m3)" stroke="var(--a)" stroke-width="2.5"/>`+lin('M90 100H180')+lin('M72 82L40 58M72 118L40 142M198 82L230 58M198 118L230 142')+bola(70,100,'C','--m4',22)+bola(200,100,'C','--m4',22)+txt(135,92,'σ',22)+txt(135,60,'π',22)+txt(135,150,'π',22)+H(32,52)+H(32,148)+H(238,52)+H(238,148),270),'Eteno: un enlace σ y un enlace π');
+
+function cadena(spec,cap){
+  const [n,...ts]=spec.split(';'),N=+n,X=i=>40+i*62,Y=i=>i%2?70:100;let lines='',dots='',cnt={},up=0,dn=0;
+  for(let i=0;i<N-1;i++){const t=ts.includes('d'+(i+1))?[-3,3]:ts.includes('t'+(i+1))?[-5,0,5]:[0];
+    t.forEach(d=>lines+=lin(`M${X(i)} ${Y(i)+d}L${X(i+1)} ${Y(i+1)+d}`))}
+  ts.filter(t=>t.includes('=')).forEach(t=>{const [p,tx]=t.split('='),i=p-1,k=cnt[i]=(cnt[i]||0)+1,arriba=(i%2===1)===(k===1);
+    if(arriba){up=1;lines+=lin(`M${X(i)} 56V39`);dots+=bola(X(i),22,tx,'--m2',17)}else{dn=1;lines+=lin(`M${X(i)} 114V133`);dots+=bola(X(i),150,tx,'--m2',17)}});
+  for(let i=0;i<N;i++)dots+=bola(X(i),Y(i),i+1,'--m3',14);
+  const w=N*62+30,y0=up?0:38,y1=dn?175:128;
+  return fig(`<svg class="dib" viewBox="0 ${y0} ${w} ${y1-y0}" style="max-width:${w}px"><g filter="url(#mano)">${lines+dots}</g></svg>`,cap);
+}
+
+
+const burb=(x,y,t,c,rx,ry,z=15)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(${c})" stroke="var(--a)" stroke-width="2.5"/>`+txt(x,y+5,t,z);
+const MC=['--m1','--m2','--m3','--m4'];
+const fle=(x1,x2,y,t)=>lin(`M${x1} ${y}H${x2}M${x2-10} ${y-8}L${x2} ${y}L${x2-10} ${y+8}`)+(t?txt((x1+x2)/2,y-10,t,15):'');
+const hexg=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${hex(0,0)}</g>`;
+const F={
+ arbol:a=>{const [c,...h]=a.split(';'),n=h.length;let o='',b='';
+  h.forEach((t,i)=>{const r=-Math.PI/2+i*2*Math.PI/n,x=225+Math.cos(r)*165,y=140+Math.sin(r)*92;
+   o+=lin(`M225 140Q${(225+x)/2+8} ${(140+y)/2-8} ${x} ${y}`,'var(--a)');b+=burb(x,y,t,MC[i%4],62,25,15)});
+  return fig(svg(450,285,o+b+burb(225,140,c,'--m1',88,32,16),450),'')},
+ linea:a=>{const [cap,it]=a.split('::'),L=it.split(';'),w=L.length*120+20;let p='M20 80',o='';
+  L.forEach((q,i)=>{const [t,d]=q.split('|'),x=80+i*120;p+=`Q${x-60} ${i%2?115:45} ${x} 80`;
+   o+=bola(x,80,i+1,MC[i%4],19)+txt(x,125,t,16)+`<text x="${x}" y="146" font-size="13" text-anchor="middle">${d}</text>`});
+  return fig(svg(w,165,lin(p,'var(--a)',4)+o,w),cap)},
+ flor:()=>fig(svg(380,340,[['Apertura',190,65],['Extraversión',290,139],['Amabilidad',250,261],['Responsabilidad',130,261],['Neuroticismo',90,139]].map(([t,x,y],i)=>burb(x,y,t,MC[i%4],62,29,14)).join('')+lin('M190 94V136M262 150L220 160M240 232L215 198M140 232L165 198M118 150L160 160','#5fae7e')+bola(190,170,'Yo','--m1',34),380),'Los Cinco Grandes (OCEAN)'),
+ ciclo:a=>{const [n,c]=a.split('|'),k=+n,p=[...Array(k)].map((_,i)=>{const r=-Math.PI/2+i*2*Math.PI/k;return `${70+46*Math.cos(r)} ${75+46*Math.sin(r)}`});
+  return fig(svg(140,150,`<path d="M${p.join('L')}Z" fill="var(--m3)" stroke="var(--a)" stroke-width="4" stroke-linejoin="round"/>`+txt(70,82,['C₃H₆','C₄H₈','C₅H₁₀','C₆H₁₂'][k-3],15),160),c)},
+ naftaleno:()=>fig(svg(230,200,hex(75,100)+hex(155,100),240),'Naftaleno C₁₀H₈: dos anillos fusionados'),
+ nitra:()=>fig(svg(540,190,hexg(70,95,.7)+fle(140,330,100,'')+txt(235,78,'HNO₃ + H₂SO₄',17)+txt(235,128,'mezcla nitrante',14)+hexg(430,105,.75)+lin('M430 70V48')+txt(430,36,'NO₂',20)+txt(505,112,'+ H₂O',16)+txt(70,175,'Benceno',16)+txt(430,175,'Nitrobenceno',16),540),'Nitración del benceno (sustitución electrofílica)'),
+ ox:()=>fig(svg(500,230,burb(70,40,'Alcohol 1°',MC[0],62,24)+fle(135,185,40,'[O]')+burb(250,40,'Aldehído',MC[1],60,24)+fle(312,362,40,'[O]')+burb(435,40,'Ácido',MC[2],55,24)+burb(70,120,'Alcohol 2°',MC[0],62,24)+fle(135,185,120,'[O]')+burb(250,120,'Cetona',MC[3],60,24)+burb(70,200,'Alcohol 3°',MC[0],62,24)+txt(290,206,'✖ no se oxida fácilmente',16),500),'Oxidación de los alcoholes'),
+ esterif:()=>fig(svg(590,110,burb(70,55,'Ácido etanoico',MC[0],66,26,14)+txt(150,62,'+',24)+burb(210,55,'Etanol',MC[1],45,26)+lin('M268 47H328M318 39L328 47M328 65H268M278 73L268 65')+txt(298,28,'H⁺',15)+burb(410,55,'Etanoato de etilo',MC[2],82,26,14)+txt(505,62,'+',24)+burb(552,55,'Agua',MC[3],36,26),590),'Esterificación y su inversa, la hidrólisis'),
+ dipolo:()=>fig(svg(300,190,lin('M118 104H182M118 116H182')+bola(90,110,'C','--m4',26)+bola(210,110,'O','--m2',26)+txt(90,60,'δ⁺',24)+txt(210,60,'δ⁻',24)+fle(95,205,160,''),300),'Dipolo del C=O: los electrones se desplazan hacia el oxígeno'),
+ cistrans:()=>{const pa=(dx,u1,u2,d1,d2)=>lin(`M${dx+75} 105H${dx+145}M${dx+75} 115H${dx+145}M${dx+75} 110L${dx+45} 60M${dx+145} 110L${dx+175} ${u2[1]}M${dx+75} 110L${dx+45} 160M${dx+145} 110L${dx+175} 160`)+bola(dx+75,110,'C','--m4',18)+bola(dx+145,110,'C','--m4',18)+[[45,50,u1],[45,165,d1],[175,50,u2[0]],[175,165,d2]].map(q=>bola(dx+q[0],q[1],q[2],q[2]==='H'?'--m1':'--m2',q[2]==='H'?14:20)).join('');
+  return fig(svg(480,210,pa(0,'CH₃',['CH₃',60],'H','H')+pa(250,'CH₃',['H',60],'H','CH₃')+txt(110,20,'cis',20)+txt(360,20,'trans',20),480),'Cis: los CH₃ del mismo lado. Trans: en lados opuestos')},
+ orb:a=>{const [t,c]=a.split('|'),A={sp3:[-90,30,150,90],sp2:[-90,30,150],sp:[0,180]}[t];
+  return fig(svg(220,190,A.map((g,i)=>{const r=g*Math.PI/180,x=110+Math.cos(r)*38,y=95+Math.sin(r)*38;return `<ellipse cx="${x}" cy="${y}" rx="34" ry="14" transform="rotate(${g} ${x} ${y})" fill="var(${MC[i%4]})" stroke="var(--a)" stroke-width="2.5" opacity="${i>2?.5:1}"/>`}).join('')+bola(110,95,'C','--m4',16),230),c)},
+ ebull2:()=>{const D=[['Etano',-89],['Éter dimetílico',-24],['Etanal',20],['Etanol',78],['Ác. etanoico',118]],y0=150,k=.9;
+  return fig(svg(470,290,lin(`M10 ${y0}H460`)+D.map(([t,v],i)=>{const x=28+i*88,h=Math.abs(v)*k,u=v>=0;
+   return `<path d="M${x} ${y0}q-3 ${u?-h/2:h/2} 0 ${u?-h:h}q27 ${u?-4:4} 55 0q3 ${u?h/2:-h/2} 0 ${u?h:-h}Z" fill="var(${MC[i%4]})" stroke="var(--a)" stroke-width="2.5"/>`+txt(x+27,u?y0-h-8:y0+h+20,v+' °C',15)+txt(x+27,275,t,13)}).join(''),470),'Con puentes de hidrógeno (alcohol y ácido) hierven a más temperatura')}
+};
 function dibujo(l){
+  const mm=l.match(/^@(\w+) ?(.*)/);if(F[mm[1]])return F[mm[1]](mm[2]);
+  if(l.startsWith('@cad ')){const [sp,c]=l.slice(5).split('|');return cadena(sp,c)}
+  if(l.startsWith('@geo ')){const [t,c]=l.slice(5).split('|');return fig(geo(t),c)}
   const k=l.slice(1);
   if(k.startsWith('mol ')){const [f,t]=k.slice(4).split('|');return fig(mol(f),t)}
-  if(k.startsWith('ring ')){const [g,t]=k.slice(5).split('|');return fig(svg(150,170,hex(75,110)+(g?lin('M75 64V42')+txt(75,32,g,20):''),170),t)}
-  return dibujos[k]();
+  if(k.startsWith('ring ')){const [g,t]=k.slice(5).split('|'),[a,b,q]=g.split(','),P=[[0,-46],[40,-23],[40,23],[0,46],[-40,23],[-40,-23]];
+    let o=hex(115,115);[[a,0],[b,{o:1,m:2,p:3}[q]??3]].forEach(([x,v])=>{if(!x)return;const [dx,dy]=P[v],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;
+      o+=lin(`M${115+dx} ${115+dy}l${ux*28} ${uy*28}`)+txt(115+dx+ux*52,115+dy+uy*40+6,x,20)});
+    return fig(svg(230,230,o,200),t)}
+  return dibujos[k.split('|')[0]]();
 }
 const iconos={
   psi:'<path d="M40 68C2 45 12 8 40 25C68 8 78 45 40 68Z" fill="#ff8fb1"/><path d="M24 40q10-12 16 2t16-4" fill="none"/>',
@@ -386,16 +649,17 @@ function md(src){
       out+='<tr>'+l.slice(1,-1).split('|').map(c=>`<${tag}>${fmt(c)}</${tag}>`).join('')+'</tr>'}
     else{close();
       if(l.startsWith('### '))out+=`<h3>${l.slice(4)}</h3>`;
-      else if(l.startsWith('## '))out+=`<h2>${l.slice(3)}</h2>`;
+      else if(l.startsWith('## '))out+=VINA+`<h2>${l.slice(3)}</h2>`;
       else if(l.startsWith('> '))out+=`<div class="tip"><b>Truco para recordar</b><p>${fmt(l.slice(2))}</p></div>`;
       else if(l[0]==='@')out+=dibujo(l);
+      else if(l.startsWith('? ')){const q=l.slice(2).split('|');out+=`<details><summary>${q[0]}</summary><p>${fmt(q[1])}</p></details>`}
       else if(l.startsWith('! '))out+=`<div class="clave"><b>Idea clave</b><p>${fmt(l.slice(2))}</p></div>`;
       else if(l)out+=`<p>${fmt(l)}</p>`}
   }
   close();return out;
 }
 const cursos={quimica:['qui','Química','Orgánica, hidrocarburos, aromáticos y funciones'],psicologia:['psi','Psicología','Personalidad, sexualidad, amor y salud sexual'],filosofia:['filo','Filosofía','Filosofía, axiología y ética']};
-const retos={quimica:[['¿Cuántos enlaces forma el carbono?','Cuatro.'],['¿Qué función tiene el grupo -OH?','Alcohol (en un anillo aromático, fenol).'],['¿Fórmula general de los alquenos?','CnH2n.']],psicologia:[['¿Qué trastorno desea vínculos pero teme el rechazo?','El evitativo.'],['¿Qué componentes tiene el amor fatuo?','Pasión y compromiso, sin intimidad.'],['¿En qué etapa predomina el aprendizaje escolar?','En la latencia.'],['¿Sexo o género: los roles sociales?','Género.']],
+const retos={quimica:[['¿Cuántas insaturaciones tiene C₄H₈?','Una: (10 − 8) ÷ 2 = 1.'],['¿Cuántos enlaces forma el carbono?','Cuatro.'],['¿Qué función tiene el grupo -OH?','Alcohol (en un anillo aromático, fenol).'],['¿Fórmula general de los alquenos?','CnH2n.']],psicologia:[['¿Qué trastorno desea vínculos pero teme el rechazo?','El evitativo.'],['¿Qué componentes tiene el amor fatuo?','Pasión y compromiso, sin intimidad.'],['¿En qué etapa predomina el aprendizaje escolar?','En la latencia.'],['¿Sexo o género: los roles sociales?','Género.']],
 filosofia:[['¿Qué disciplina estudia el conocimiento científico?','La epistemología.'],['¿Quién propuso el relacionismo?','Risieri Frondizi.'],['¿Qué es la virtud para Aristóteles?','El hábito del justo medio.'],['¿Qué distingue lo amoral de lo inmoral?','Lo amoral carece de capacidad moral; lo inmoral viola la norma libremente.']]};
 let hechos={};try{hechos=JSON.parse(localStorage.getItem('baul'))||{}}catch(e){}
 const guardar=()=>{try{localStorage.setItem('baul',JSON.stringify(hechos))}catch(e){}};
@@ -419,11 +683,12 @@ ${flor(48,262,'#ff8fb1',1.3)}${flor(79,276,'#b79cff')}${flor(312,261,'#ff9f68',1
 </g></svg></button>`;
 const door=(h,c,t,d,i)=>`<a class="door" style="--a:${c}" href="${h}">${icono(i)}<h3>${t}</h3><p>${d}</p></a>`;
 function render(){
+  clearInterval(reloj);document.querySelector('.reloj')?.remove();
   const r=ruta,c=cursos[r];
   document.querySelector('.casa').hidden=!r;
   document.body.className=c?c[0]:'';
   if(c){
-    app.innerHTML=`<a href="#${r==='quimica'?'ciencias':'sociales'}">← ${r==='quimica'?'Ciencias':'Ciencias Sociales'}</a><h1>${c[1]}</h1><p class="mano">Tu clase completa, a tu ritmo</p><p class="mano avance"></p><nav class="index"></nav>`+(r==='psicologia'?fig(tri(),'El triángulo de Sternberg'):'')+md(document.getElementById(c[0]).textContent)+'<h2>Ponte a prueba</h2>'+retos[r].map(q=>`<details><summary>${q[0]}</summary><p><strong>${q[1]}</strong></p></details>`).join('')+'<p class="center"><a href="#">Terminé mi repaso ♡ volver al baúl</a></p>';
+    app.innerHTML=`<a href="#${r==='quimica'?'ciencias':'sociales'}">← ${r==='quimica'?'Ciencias':'Ciencias Sociales'}</a><div class="center grande">${icono(c[0])}</div><h1>${c[1]}</h1><p class="mano">Tu clase completa, a tu ritmo</p><p class="mano avance"></p><nav class="index"></nav>`+(r==='psicologia'?fig(tri(),'El triángulo de Sternberg'):'')+md(document.getElementById(c[0]).textContent)+'<h2>Ponte a prueba</h2>'+retos[r].map(q=>`<details><summary>${q[0]}</summary><p><strong>${q[1]}</strong></p></details>`).join('')+'<p class="center"><a href="#">Terminé mi repaso ♡ volver al baúl</a></p>';
     const temas=[...app.querySelectorAll('h2')].slice(0,-1);
     const avance=()=>app.querySelector('.avance').textContent=`Llevas ${temas.filter(h=>hechos[h.textContent]).length} de ${temas.length} temas repasados ✨`;
     app.querySelectorAll('h2').forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView({behavior:'smooth'});app.querySelector('.index').append(b)});
